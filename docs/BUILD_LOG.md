@@ -16,9 +16,9 @@ entry (kept live by long-standing convention, see below).
 
 ---
 
-## 2026-11-29 — Session 730 (autonomous overnight, cloud routine)
+## 2026-11-29 — Session 731 (autonomous overnight, cloud routine)
 
-**Re-verification only, no code change — holding, no re-notification.** 4 sessions since Session
+**Re-verification only, no code change — holding, no re-notification.** 5 sessions since Session
 726 sent the 7th notification on PR #1; nothing has changed, so re-flagging again now would be
 noise.
 
@@ -26,9 +26,9 @@ Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API
 Re-confirmed directly, not from memory:
 
 - `env | grep -i THERACINGAPI` → empty. Did not attempt `collect_racecards.py`/`collect_weather.py`.
-- `git fetch origin main -v` → `origin/main` at `f2f6da5` (Session 729's own commit), local `main`
-  stale at `96b876a` — same standing per-container detached-HEAD/stale-ref quirk, now 164+
-  consecutive sessions, confirmed harmless (`96b876a` an ancestor of `f2f6da5`). `git checkout -B
+- `git fetch origin main -v` → `origin/main` at `77579ae` (Session 730's own commit), local `main`
+  stale at `96b876a` — same standing per-container detached-HEAD/stale-ref quirk, now 165+
+  consecutive sessions, confirmed harmless (`96b876a` an ancestor of `77579ae`). `git checkout -B
   main origin/main` fixed it; `git rev-parse HEAD main origin/main` identical afterward.
 - `src/models/model1_logistic_baseline.py` present (18,901 bytes, unchanged) — still the
   clearly-labeled synthetic/non-predictive baseline (per-race softmax ~1.0, built against the
@@ -47,7 +47,7 @@ Re-confirmed directly, not from memory:
   has acted on any of the 7 prior notifications (435/488/538/585/632/679/726).
 - `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
 
-**No notification sent this session.** Only 4 sessions since Session 726's 7th notification, far
+**No notification sent this session.** Only 5 sessions since Session 726's 7th notification, far
 under the ~47+-session (~weekly) gap this routine uses before re-flagging. Continue holding unless
 something actually changes.
 
@@ -58,7 +58,7 @@ API results tier (not pursuing). Racecard/weather collection remains Mac-only.
 -r requirements.txt` + `python3 -m pytest tests/ -q` directly. If Jonathan has acted on PR #1 or
 this or any prior notification, act on that — it supersedes everything above. Otherwise keep
 holding without re-notifying until a real ~47+-session (~weekly) gap since Session 726 has passed
-(only ~4 as of this session). `docs/BUILD_LOG.md` is **~218KB** after this entry — well under the
+(only ~5 as of this session). `docs/BUILD_LOG.md` is **~221KB** after this entry — well under the
 ~230-235KB archive threshold, no action needed for a long while.
 
 ---
