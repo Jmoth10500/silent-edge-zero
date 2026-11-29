@@ -16,6 +16,54 @@ entry (kept live by long-standing convention, see below).
 
 ---
 
+## 2026-11-29 — Session 726 (autonomous overnight, cloud routine)
+
+**7th notification sent on PR #1 — ~weekly re-flag threshold reached, no code change.** 47 sessions
+since Session 679 sent the 6th notification; Sessions 680-725 held at 32-46 sessions under the
+~47+-session (~weekly) threshold those sessions set. That threshold is now crossed, so this session
+re-flagged per the policy recorded there, rather than letting it slide further.
+
+Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API correction.
+Re-confirmed directly, not from memory:
+
+- `env | grep -i THERACINGAPI` → empty. Did not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v` → `origin/main` at `4978bba` (Session 725's own commit), local `main`
+  stale at `96b876a` — same standing per-container detached-HEAD/stale-ref quirk, now 160+
+  consecutive sessions, confirmed harmless (`96b876a` an ancestor of `4978bba`). `git checkout -B
+  main origin/main` fixed it; `git rev-parse HEAD main origin/main` identical afterward.
+- `src/models/model1_logistic_baseline.py` present (18,901 bytes, unchanged) — still the
+  clearly-labeled synthetic/non-predictive baseline (per-race softmax ~1.0, built against the
+  real schema's field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`), later fit and walk-forward validated against real Kaggle outcomes (did not beat
+  Model 0), alongside the real Kaggle-fitted `model0_market_baseline.py`,
+  `model2_gradient_boosting.py`, `model2_hyperparameter_sweep.py`. Phase 6 remains already
+  satisfied (first done ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` →
+  sum 0. No code change since Session 624, as every prior session has noted.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**, same count as every session since 185.
+- PR #1 (`pull_request_read` get, `list_issues` OPEN): still open, unmerged, 1 commit, 0 open
+  issues, body/`created_at`/`updated_at` byte-identical to every prior check since Session 435
+  (created 2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — now 43 days old). No sign Jonathan
+  has acted on any of the 6 prior notifications (435/488/538/585/632/679).
+
+**Notification sent this session** (7th on PR #1): PR #1 (data integrity repair) still unmerged
+after 43 days and 6 prior notifications; nothing new to add beyond the fact that it is still
+sitting there. Sent per the ~weekly re-flag cadence this routine set for itself at Session 679,
+now that the threshold has actually been reached rather than merely approached.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. Use `python3 -m pip install
+-r requirements.txt` + `python3 -m pytest tests/ -q` directly. If Jonathan has acted on PR #1 or
+this or any prior notification, act on that — it supersedes everything above. Otherwise hold again
+without re-notifying until a fresh ~47+-session (~weekly) gap since *this* session (726) has
+passed. `docs/BUILD_LOG.md` is **~205KB** after this entry — well under the ~230-235KB archive
+threshold, no action needed for a long while.
+
+---
+
 ## 2026-11-29 — Session 725 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** 46 sessions since Session
