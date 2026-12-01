@@ -16,22 +16,21 @@ anchor entry (kept live by long-standing convention, see below).
 
 ---
 
-## 2026-12-01 — Session 745 (autonomous overnight, cloud routine)
+## 2026-12-01 — Session 746 (autonomous overnight, cloud routine)
 
-**Re-verification only, no code change — holding, no re-notification.** 19 sessions since Session
+**Re-verification only, no code change — holding, no re-notification.** 20 sessions since Session
 726 sent the 7th notification on PR #1; nothing has changed, so re-flagging again now would be
 noise.
 
 Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API correction.
 Re-confirmed directly, not from memory:
 
-- `env | grep -i THERACINGAPI` → empty (no match). Did not attempt
+- `env | grep -i THERACINGAPI` → empty (exit 1, no match). Did not attempt
   `collect_racecards.py`/`collect_weather.py`.
-- `git fetch origin main -v` → `origin/main` at `19a7f9d` (Session 744's own commit); local
-  detached HEAD was already at `19a7f9d`, but the local `main` branch ref was stale at `3461a84`
-  (Session 741's commit) — same standing per-container stale-ref quirk, now 179+ consecutive
-  sessions, confirmed harmless. `git checkout -B main origin/main` fixed it; `git rev-parse HEAD
-  main origin/main` identical afterward.
+- `git fetch origin main -v` → `origin/main` at `04d2044` (Session 745's own log commit); local
+  `main` branch ref was stale at `3461a84` (Session 741's commit) — same standing per-container
+  stale-ref quirk, now 180+ consecutive sessions, confirmed harmless. `git checkout -B main
+  origin/main` fixed it; `git rev-parse HEAD main origin/main` identical afterward.
 - `src/models/` present and unchanged: `model0_market_baseline.py`, `model1_logistic_baseline.py`
   (18,901 bytes — the clearly-labeled synthetic/non-predictive baseline built against the real
   schema's field names/formats: `official_rating` int, `draw` int, `recent_form` string like
@@ -42,13 +41,15 @@ Re-confirmed directly, not from memory:
   `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
   **576/576 passed**, same count as every session since 185.
 - PR #1 (`gh api pulls/1` + `issues/1/comments` + `pulls/1/comments` + `issues?state=open`): still
-  open, unmerged, 0 issue comments, 0 review comments, 1 open issue (PR #1 itself, counted via the
-  issues endpoint), body/`created_at`/`updated_at` byte-identical to every prior check since
-  Session 435 (created 2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — now 45 days old). No
-  sign Jonathan has acted on any of the 7 prior notifications (435/488/538/585/632/679/726).
-- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
+  open, unmerged, 1 commit, 0 issue comments, 0 review comments, 1 open issue (PR #1 itself,
+  counted via the issues endpoint), body/`created_at`/`updated_at` byte-identical to every prior
+  check since Session 435 (created 2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — now 45
+  days old). No sign Jonathan has acted on any of the 7 prior notifications
+  (435/488/538/585/632/679/726).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30 (Smarkets
+  odds-param fix, horseracing.net slug backfill, `health_check.py` alerting note).
 
-**No notification sent this session.** Only 19 sessions since Session 726's 7th notification, far
+**No notification sent this session.** Only 20 sessions since Session 726's 7th notification, far
 under the ~47+-session (~weekly) gap this routine uses before re-flagging. Continue holding unless
 something actually changes.
 
@@ -59,7 +60,7 @@ API results tier (not pursuing). Racecard/weather collection remains Mac-only.
 -r requirements.txt` + `python3 -m pytest tests/ -q` directly. If Jonathan has acted on PR #1 or
 this or any prior notification, act on that — it supersedes everything above. Otherwise keep
 holding without re-notifying until a real ~47+-session (~weekly) gap since Session 726 has passed
-(only ~19 as of this session). `docs/BUILD_LOG.md` is **~150KB** after this entry — well under the
+(only ~20 as of this session). `docs/BUILD_LOG.md` is **~153KB** after this entry — well under the
 ~230-235KB archive threshold, no action needed for a long while.
 
 ---
