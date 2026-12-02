@@ -16,6 +16,55 @@ anchor entry (kept live by long-standing convention, see below).
 
 ---
 
+## 2026-12-02 — Session 749 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** 23 sessions since Session
+726 sent the 7th notification on PR #1; nothing has changed, so re-flagging again now would be
+noise.
+
+Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API correction.
+Re-confirmed directly, not from memory:
+
+- `env | grep -i THERACINGAPI` → empty (exit 1, no match). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v` → `origin/main` at `bcfef74` (Session 748's own log commit); local
+  `main` branch ref was stale at `3461a84` (Session 741's commit) — same standing per-container
+  stale-ref quirk, now 183+ consecutive sessions, confirmed harmless. `git checkout -B main
+  origin/main` fixed it; `git rev-parse HEAD main origin/main` identical afterward.
+- `src/models/` present and unchanged: `model0_market_baseline.py`, `model1_logistic_baseline.py`
+  (18,901 bytes — the clearly-labeled synthetic/non-predictive baseline built against the real
+  schema's field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`), `model2_gradient_boosting.py`, `model2_hyperparameter_sweep.py`. Phase 6 remains
+  already satisfied (first done ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/
+  db/` → sum 0. No code change since Session 624, as every prior session has noted.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**, same count as every session since 185.
+- PR #1 (`gh api pulls/1` + `issues/1/comments` + `pulls/1/comments` + `issues?state=open`): still
+  open, unmerged, 1 commit, 0 issue comments, 0 review comments, 1 open issue (PR #1 itself,
+  counted via the issues endpoint), `created_at`/`updated_at` byte-identical to every prior
+  check since Session 435 (created 2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — now 46
+  days old). No sign Jonathan has acted on any of the 7 prior notifications
+  (435/488/538/585/632/679/726).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30 (Smarkets
+  odds-param fix, horseracing.net slug backfill, `health_check.py` alerting note).
+
+**No notification sent this session.** Only 23 sessions since Session 726's 7th notification, far
+under the ~47+-session (~weekly) gap this routine uses before re-flagging. Continue holding unless
+something actually changes.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. Use `python3 -m pip install
+-r requirements.txt` + `python3 -m pytest tests/ -q` directly. If Jonathan has acted on PR #1 or
+this or any prior notification, act on that — it supersedes everything above. Otherwise keep
+holding without re-notifying until a real ~47+-session (~weekly) gap since Session 726 has passed
+(only ~23 as of this session). `docs/BUILD_LOG.md` is **~159KB** after this entry — well under the
+~230-235KB archive threshold, no action needed for a long while.
+
+---
+
 ## 2026-12-02 — Session 748 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** 22 sessions since Session
