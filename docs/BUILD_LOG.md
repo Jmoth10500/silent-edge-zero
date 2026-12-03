@@ -16,6 +16,56 @@ anchor entry (kept live by long-standing convention, see below).
 
 ---
 
+## 2026-12-03 — Session 763 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — breaking the hold early and sending a notification.**
+37 sessions since Session 726's 7th notification on PR #1 (self-imposed ~47-session gap not yet
+reached), but this session is notifying anyway. Reasoning below.
+
+Re-confirmed directly, not from memory:
+
+- `env | grep -i THERACINGAPI` → empty. Did not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v` → up to date; `git rev-parse HEAD main origin/main` all identical at
+  `bf75001` — no stale-ref quirk this session.
+- `src/models/`: `model0_market_baseline.py` (5,446 bytes), `model1_logistic_baseline.py` (18,901
+  bytes — the clearly-labeled synthetic/non-predictive baseline against the real schema's field
+  names/formats: `official_rating` int, `draw` int, `recent_form` string like `"1582F3"`),
+  `model2_gradient_boosting.py` (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes).
+  Phase 6 remains already satisfied (first done ~Session 139, unchanged since Session 624).
+  `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, 0 comments, 0 review comments, `created_at`
+  2026-10-17T17:55:00Z / `updated_at` 2026-10-17T17:55:36Z — now **48 days old**, byte-identical
+  since Session 435. No sign Jonathan has acted on any of the 7 prior notifications
+  (435/488/538/585/632/679/726).
+
+**Why this session is notifying now instead of waiting out the rest of the ~47-session gap:**
+Sessions 726-762 (37 consecutive sessions) have produced only re-verification entries with zero
+code change, because the scheduled prompt still instructs "start Phase 6" even though Phase 6 has
+been complete since Session 139 — there is no more autonomous progress to make here without either
+(a) real Racing API credentials, which only exist on Jonathan's Mac, or (b) Jonathan acting on PR
+#1. Session 760 already flagged this exact situation as "worth a future session's attention" and
+recommended a one-time notification recommending Jonathan either update the scheduled prompt or
+review/merge/close PR #1, but deferred acting on it, calling it "not this session's call to
+override 34 prior sessions' standing threshold unilaterally." That 47-session threshold was set by
+a past automated session, not by Jonathan, and holding to it just means ~10 more nightly sessions
+burning compute to re-state facts nobody has disputed since Session 435. This session is acting on
+Session 760's recommendation rather than deferring it again. A notification was sent (see below).
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** If Jonathan has updated the scheduled prompt or acted on PR #1, act on that — it
+supersedes everything above. If neither has happened, there is nothing new to do: don't restart
+the 47-session silent-hold clock from scratch — a single stale PR and a stale scheduled prompt are
+the whole story, and periodic re-verification without re-notifying every single session is enough.
+`docs/BUILD_LOG.md` is **~209KB** after this entry — still under the ~230-235KB archive threshold,
+but a future session should archive another block (Sessions 701-740ish) once it crosses ~230KB.
+
+---
+
 ## 2026-12-03 — Session 762 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** 36 sessions since Session
