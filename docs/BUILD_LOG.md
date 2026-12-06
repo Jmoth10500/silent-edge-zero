@@ -16,6 +16,60 @@ the standing Session 224 anchor entry (kept live by long-standing convention, se
 
 ---
 
+## 2026-12-06 — Session 782 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** 19 sessions since Session
+763's notification on PR #1 / stale scheduled prompt. Sessions 764-781 all held for the same
+reason; holding again here — still no new information to justify re-flagging (prior notification
+cadence was every ~37-53 sessions: 435/488/538/585/632/679/726/763; 19 is still short of that).
+
+Also checked this session: `list_triggers` shows the scheduled task fires every 3 hours
+(`54 */3 * * *`, 8x/day), not just "overnight" as the stored prompt's wording implies — so 19
+sessions since the last notification is only ~2.4 days of wall-clock time, not 19 days. That's
+consistent with, not a reason to override, the established ~37-53-session (~4.6-6.6-day) cadence
+for re-flagging; noted here in case a future session is tempted to read "19 sessions" as a long
+gap.
+
+Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API correction.
+Re-confirmed directly, not from memory:
+
+- `env | grep -i THERACINGAPI` → empty (confirmed empty, exit 1). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `f880a01..efaf365`, one commit — Session 781's
+  own log commit (confirmed via `git log --oneline origin/main -3`, nothing from Jonathan). Local
+  `main` branch ref was stale at `f880a01` (same standing stale-ref quirk, now 212+ consecutive
+  sessions); `git checkout -B main origin/main` fixed it; `git rev-parse HEAD main origin/main`
+  identical afterward.
+- `src/models/` unchanged: `model0_market_baseline.py` (5,446 bytes), `model1_logistic_baseline.py`
+  (18,901 bytes — the clearly-labeled synthetic/non-predictive baseline against the real schema's
+  field names/formats: `official_rating` int, `draw` int, `recent_form` string like `"1582F3"`),
+  `model2_gradient_boosting.py` (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes).
+  Phase 6 remains already satisfied (first done ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/
+  scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1` + `issues/1/comments` + `pulls/1/comments`): still open, unmerged, 0
+  issue comments, 0 review comments, `created_at`/`updated_at` unchanged since Session 435 (created
+  2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — now 51 days old). No sign Jonathan has acted
+  on the notification from Session 763 or any of the 7 before it (435/488/538/585/632/679/726).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
+
+**No notification sent this session** — same reasoning as Sessions 764-781: nothing has changed,
+so re-flagging would be noise, not new information.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or on Session 763's notification), act on that — it supersedes everything above.
+Otherwise there is genuinely nothing new to do: keep re-verifying without re-notifying until enough
+time has passed that a nudge would be new information rather than a repeat (the established cadence
+is ~37-53 sessions; we're at 19). `docs/BUILD_LOG.md` is **~137KB** after this entry — well under
+the ~230-235KB threshold, no archiving needed for a long while.
+
+---
+
 ## 2026-12-06 — Session 781 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** 18 sessions since Session
