@@ -16,6 +16,56 @@ the standing Session 224 anchor entry (kept live by long-standing convention, se
 
 ---
 
+## 2026-12-08 — Session 803 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
+Session 802, with one housekeeping item: Session 802's own log commit (`2b175a6`) had been made
+locally but never reached `origin/main` (session likely ended before the push completed, or the
+push silently no-op'd) — this session found `HEAD` detached at `2b175a6` while `origin/main` was
+still at Session 801's commit (`5df0c78`). Recovered it properly: confirmed `2b175a6`'s only diff
+from `5df0c78` was the 40-line Session 802 log entry (no risk in keeping it), fast-forward merged
+`main` onto it (`git merge --ff-only`), then pushed — `origin/main` now correctly includes Session
+802's entry. No work was lost; this is noted here so a future session isn't confused about why
+Session 802 appears in history twice (once as the orphaned commit, once reachable from main).
+
+- `env | grep THERACINGAPI` → empty (confirmed empty). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch`/push dance above; `git rev-parse HEAD main origin/main` identical after the push.
+- `src/models/`: byte counts confirm unchanged — `model0_market_baseline.py` (5,446 bytes),
+  `model1_logistic_baseline.py` (18,901 bytes — the clearly-labeled synthetic/non-predictive
+  baseline against the real schema's field names/formats: `official_rating` int, `draw` int,
+  `recent_form` string like `"1582F3"`), `model2_gradient_boosting.py` (11,776 bytes),
+  `model2_hyperparameter_sweep.py` (6,077 bytes). Phase 6 remains already satisfied (first done
+  ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, `merged: false`, `mergeable_state: unknown`, 0 comments,
+  0 review comments, `created_at`/`updated_at` unchanged since Session 435 (created
+  2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — still 52 days old). No sign Jonathan has
+  acted on the notification from Session 763 or any of the 8 before it
+  (435/488/538/585/632/679/726/763).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
+
+**No notification sent this session** — nothing substantive has changed since Session 802; the
+recovered-commit housekeeping above doesn't warrant one (no data or decision for Jonathan to act
+on, just a routine git hygiene fix).
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first — and if `HEAD` is ever detached again with a
+local commit not reachable from `origin/main`, check (as done here) whether it's a safe-to-keep
+log-only commit before deciding how to reconcile, rather than assuming the stale-ref quirk always
+means origin is ahead. If Jonathan has updated the scheduled prompt or acted on PR #1 (or on
+Session 763's notification), act on that — it supersedes everything above. Otherwise there is
+genuinely nothing new to do: keep re-verifying, and notify only if something actually changes (PR
+#1 merged/commented/updated, scheduled prompt changed, env credentials appear, a test fails) — not
+on a session-count schedule. `docs/BUILD_LOG.md` is **~207KB** after this entry — well under the
+~230-235KB threshold, no archiving needed for a long while.
+
+---
+
 ## 2026-12-08 — Session 802 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
