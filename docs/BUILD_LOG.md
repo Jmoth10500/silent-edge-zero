@@ -16,6 +16,56 @@ the standing Session 224 anchor entry (kept live by long-standing convention, se
 
 ---
 
+## 2026-12-08 — Session 796 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** 33 sessions since Session
+763's notification on PR #1 / stale scheduled prompt. Sessions 764-795 all held for the same
+reason; holding again here — still no new information to justify re-flagging (prior notification
+cadence was every ~37-53 sessions: 435/488/538/585/632/679/726/763; 33 is still below the smallest
+gap in that history (37)).
+
+Scheduled prompt again asked to start Phase 6, with the same Mac-only Racing API correction.
+Re-confirmed directly, not from memory:
+
+- `env | grep THERACINGAPI` → empty (confirmed empty). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `f880a01..aa722d5`, one commit — Session 795's
+  own log commit (confirmed via `git log --oneline f880a01..aa722d5 -10`, nothing from Jonathan).
+  Local branch was in a detached-HEAD state at session start (same standing stale-ref quirk, now
+  226+ consecutive sessions); `git checkout -B main origin/main` fixed it; `git rev-parse HEAD main
+  origin/main` identical afterward.
+- `src/models/`: `ls -la` + byte counts confirm unchanged — `model0_market_baseline.py` (5,446
+  bytes), `model1_logistic_baseline.py` (18,901 bytes — the clearly-labeled synthetic/non-predictive
+  baseline against the real schema's field names/formats: `official_rating` int, `draw` int,
+  `recent_form` string like `"1582F3"`), `model2_gradient_boosting.py` (11,776 bytes),
+  `model2_hyperparameter_sweep.py` (6,077 bytes). Phase 6 remains already satisfied (first done
+  ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, `merged: false`, `mergeable_state: unknown`, 0 comments,
+  0 review comments, `created_at`/`updated_at` unchanged since Session 435 (created
+  2026-10-17T17:55:00Z, updated 2026-10-17T17:55:36Z — still 52 days old). No sign Jonathan has
+  acted on the notification from Session 763 or any of the 8 before it
+  (435/488/538/585/632/679/726/763).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30 ("lots of data
+  missing" — two silent failures found, fixed, and an alert added).
+
+**No notification sent this session** — same reasoning as Sessions 764-795: nothing has changed,
+so re-flagging would be noise, not new information.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or on Session 763's notification), act on that — it supersedes everything above.
+Otherwise there is genuinely nothing new to do: keep re-verifying without re-notifying until the gap
+since Session 763 reaches the established ~37-53-session range (we're at 33 now). `docs/BUILD_LOG.md`
+is **~183KB** after this entry — well under the ~230-235KB threshold, no archiving needed for a long
+while.
+
+---
+
 ## 2026-12-07 — Session 795 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** 32 sessions since Session
