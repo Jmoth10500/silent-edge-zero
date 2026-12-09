@@ -16,6 +16,29 @@ the standing Session 224 anchor entry (kept live by long-standing convention, se
 
 ---
 
+## 2026-12-09 — Session 810 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
+Session 809. `env | grep -i THERACINGAPI` empty; `git fetch origin main -v` showed only Session
+809's own log commit (`5df0c78..b276675`); `HEAD` was detached again (same standing quirk, now
+237+ sessions), fixed with `git checkout -B main origin/main`. `src/models/` byte counts unchanged
+(5,446 / 18,901 / 11,776 / 6,077 bytes — Phase 6 already satisfied since ~Session 139); 0
+TODO/FIXME/XXX across src/scripts/tests/db. Full suite fresh: Postgres setup + `init_db.py` (15
+tables) + `pip install -r requirements.txt` + `pytest tests/ -q` → **576/576 passed**. PR #1
+(`gh api pulls/1` + `issues/1/comments`): still open, unmerged, 0 comments, 0 review comments,
+`updated_at` unchanged since 2026-10-17 (52 days). No action from Jonathan on Session 763's
+notification or the 8 before it. `docs/BUILD_LOG_LOCAL.md` tail unchanged, latest human entry
+still 2026-09-30. `docs/BUILD_LOG.md` is ~223KB after this entry — still under the ~230-235KB
+threshold, but the next session or two writing an entry should archive another block if it crosses
+that line.
+
+**No notification sent** — nothing substantive changed since Session 809.
+
+**Next session:** same as always — `git fetch origin main -v` first; act on anything from Jonathan
+(scheduled-prompt change, PR #1 activity, credentials appearing) if found; otherwise hold silently.
+
+---
+
 ## 2026-12-09 — Session 809 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
