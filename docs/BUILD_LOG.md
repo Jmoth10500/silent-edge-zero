@@ -16,6 +16,30 @@ the standing Session 224 anchor entry (kept live by long-standing convention, se
 
 ---
 
+## 2026-12-10 — Session 813 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
+Session 812. `env | grep THERACINGAPI` empty — did not attempt `collect_racecards.py`/
+`collect_weather.py`. Container started with `HEAD` detached and local `main` pointing at a stale
+`5df0c78` (session ~801) while `HEAD` itself was already at Session 812's `3a0eba3` — fast-forwarded
+local `main` onto `HEAD` and re-checked it out; `git fetch origin main -v` then confirmed
+`origin/main` was already at `3a0eba3` too (`git push --dry-run` → "Everything up-to-date"), so this
+was purely a local-ref staleness artifact of this container, not an unpushed-commit problem —
+Sessions 802-812's work was already safely on `origin/main` the whole time. `src/models/` byte
+counts unchanged (5,446 / 18,901 / 11,776 / 6,077 bytes — Phase 6 already satisfied since ~Session
+139); 0 TODO/FIXME/XXX across src/scripts/tests/db. Full suite fresh: Postgres setup + `init_db.py`
+(15 tables) + `pip install -r requirements.txt` + `pytest tests/ -q` → **576/576 passed**. PR #1
+(`gh api pulls/1`): still open, unmerged, 0 comments, 0 review comments, `updated_at` unchanged
+since 2026-10-17 (54 days). No action from Jonathan on Session 763's notification or the 8 before
+it. `docs/BUILD_LOG.md` is ~227.7KB after this entry — still under the ~230-235KB threshold.
+
+**No notification sent** — nothing substantive changed since Session 812.
+
+**Next session:** same as always — `git fetch origin main -v` first; act on anything from Jonathan
+(scheduled-prompt change, PR #1 activity, credentials appearing) if found; otherwise hold silently.
+
+---
+
 ## 2026-12-10 — Session 812 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no re-notification.** Nothing has changed since
