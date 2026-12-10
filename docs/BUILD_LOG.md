@@ -16,6 +16,29 @@ long-standing convention, see below).
 
 ---
 
+## 2026-12-10 — Session 816 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Nothing has changed since
+Session 815. `env | grep THERACINGAPI` → empty — did not attempt `collect_racecards.py`/
+`collect_weather.py`. `HEAD` was detached again at Session 815's own commit (`a1b0493`) while local
+`main` was stale at Session 801's `5df0c78`; `origin/main` was already at `a1b0493` too (confirmed
+via `git fetch origin main -v` and `git rev-parse HEAD origin/main` matching) — fixed with `git
+checkout -B main origin/main`, nothing unpushed. `src/models/` byte counts unchanged (5,446 /
+18,901 / 11,776 / 6,077 bytes — Phase 6 already satisfied since ~Session 139); 0 TODO/FIXME/XXX
+across src/scripts/tests/db. Full suite fresh: Postgres setup + `init_db.py` (15 tables) + `pip
+install -r requirements.txt` + `pytest tests/ -q` → **576/576 passed**. PR #1 (`gh api pulls/1` +
+`issues/1/comments`): still open, unmerged, 0 comments, 0 review comments, `updated_at` unchanged
+since 2026-10-17 (54 days). No action from Jonathan on Session 763's notification or the 8 before
+it. `docs/BUILD_LOG_LOCAL.md` tail unchanged, latest human entry still 2026-09-30.
+`docs/BUILD_LOG.md` is ~106KB after this entry — well under the ~230-235KB threshold.
+
+**No notification sent** — nothing substantive changed since Session 815.
+
+**Next session:** same as always — `git fetch origin main -v` first; act on anything from Jonathan
+(scheduled-prompt change, PR #1 activity, credentials appearing) if found; otherwise hold silently.
+
+---
+
 ## 2026-12-10 — Session 815 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
