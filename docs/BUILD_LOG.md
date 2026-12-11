@@ -16,6 +16,55 @@ long-standing convention, see below).
 
 ---
 
+## 2026-12-11 — Session 820 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — notifying this session, on cadence.** 57 sessions since
+Session 763's notification on PR #1 (820-763=57), now past the established ~37-53-session
+re-flagging cadence observed across Sessions 435/488/538/585/632/679/726/763 (deltas 53/50/47/47/
+47/37). Nothing substantive has changed since Session 819, but the gap itself is now the reason to
+nudge, not new facts.
+
+Re-confirmed directly, not from memory:
+
+- `env | grep -i THERACINGAPI` → empty (confirmed empty, exit 1). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `876736a..ceb5740` (Session 819's own log
+  commit). Local `main` was stale at `876736a`; fixed with `git checkout -B main origin/main`;
+  `git rev-parse HEAD main origin/main` identical afterward.
+- `src/models/` unchanged: `model0_market_baseline.py` (5,446 bytes), `model1_logistic_baseline.py`
+  (18,901 bytes — the clearly-labeled synthetic/non-predictive baseline against the real schema's
+  field names/formats: `official_rating` int, `draw` int, `recent_form` string like `"1582F3"`),
+  `model2_gradient_boosting.py` (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes).
+  Phase 6 remains already satisfied (first done ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/
+  scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1` + `issues/1/comments` + `pulls/1/comments`): still open, unmerged, 0
+  issue comments, 0 review comments, `created_at`/`updated_at` unchanged since 2026-10-17 — now 55
+  days old. No sign Jonathan has acted on the notification from Session 763 or any of the 8 before
+  it (435/488/538/585/632/679/726/763).
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
+
+**Notification sent this session** — per cadence (57 sessions since Session 763, past the observed
+37-53-session range), flagging to Jonathan: PR #1 has sat open/unmerged/0-comments for 55 days with
+no response to 9 prior notifications; the cloud-side backlog remains genuinely exhausted (Phase 6
+confirmed satisfied since Session 139, 576/576 tests green) pending his own Mac-side
+`THERACINGAPI` credentials, which this routine cannot supply or guess. Not proposing any change to
+the task's own schedule — that is his call from the UI, not something this routine alters itself.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or on this session's notification), act on that — it supersedes everything above.
+Otherwise there is genuinely nothing new to do: hold without re-notifying until the next cadence
+window (~37-53 sessions from this one, i.e. around Session 857-873) unless something concrete
+changes first. `docs/BUILD_LOG.md` is ~114KB after this entry — well under the ~230-235KB
+threshold, no archiving needed for a long while.
+
+---
+
 ## 2026-12-10 — Session 819 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
