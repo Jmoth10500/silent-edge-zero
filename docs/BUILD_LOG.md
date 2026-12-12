@@ -16,6 +16,45 @@ long-standing convention, see below).
 
 ---
 
+## 2026-12-12 — Session 830 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Nothing has changed since
+Session 829.
+
+- `env | grep -i THERACINGAPI` → empty (confirmed before doing anything else). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `876736a..5d3ce3d` (Session 829's own log
+  commit). `HEAD` was already at `5d3ce3d` but local `main` was stale at `876736a`; fixed with
+  `git checkout -B main origin/main`; `git rev-parse HEAD main origin/main` identical afterward
+  (`5d3ce3d`).
+- `src/models/` unchanged: `model0_market_baseline.py` (5,446 bytes), `model1_logistic_baseline.py`
+  (18,901 bytes — the clearly-labeled synthetic/non-predictive baseline against the real schema's
+  field names/formats: `official_rating` int, `draw` int, `recent_form` string like `"1582F3"`,
+  producing a per-runner probability that sums to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes). Phase 6 remains already satisfied
+  (first done ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55 — now 56 days old. No sign Jonathan has
+  acted on PR #1 or any of the 9 prior notifications.
+- `docs/BUILD_LOG_LOCAL.md` tail: unchanged, most recent human entry still 2026-09-30.
+
+**No notification sent** — nothing substantive changed since Session 829's own hold, and only 10
+sessions since Session 820's cadence notification (below the established ~37-53-session range).
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or on Session 820's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until the next cadence window (~Session 857-873) unless
+something concrete changes first. `docs/BUILD_LOG.md` is ~137KB after this entry — well under the
+~230-235KB threshold.
+
+---
+
 ## 2026-12-12 — Session 829 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
