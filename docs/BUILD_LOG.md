@@ -17,6 +17,60 @@ below).
 
 ---
 
+## 2026-12-20 — Session 896 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Nothing has changed since
+Session 895 (committed 2026-12-20 earlier). This session's scheduled prompt again asked for Phase 6
+(a synthetic/non-predictive statistical baseline producing a per-race probability distribution over
+runners, built against the real racecard field schema) — re-confirmed below that this was already
+built and tested (~Session 139) and remains unchanged; no new work was needed.
+
+- `env | grep -i THERACINGAPI` → empty (confirmed before doing anything else, exit 1). Did not
+  attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `118ebb6..1c022c7` (Session 895's own commit).
+  `git log 118ebb6..1c022c7 --oneline` showed only Sessions 887-895's own routine log commits;
+  `git diff --stat 118ebb6..1c022c7` confirmed only `docs/BUILD_LOG.md`/`docs/BUILD_LOG_ARCHIVE.md`
+  touched — no sign of human action. `HEAD` was already at `1c022c7` but local `main` branch ref was
+  stale at `118ebb6`; fixed with `git checkout -B main origin/main`; `git rev-parse HEAD main
+  origin/main` identical afterward (`1c022c7`).
+- `src/models/` unchanged (byte-identical to Session 895's report): `model0_market_baseline.py`
+  (5,446 bytes), `model1_logistic_baseline.py` (18,901 bytes — the clearly-labeled
+  synthetic/non-predictive baseline against the real schema's field names/formats:
+  `official_rating` int, `draw` int, `recent_form` string like `"1582F3"`, producing a per-runner
+  probability that sums to ~1.0 per race), `model2_gradient_boosting.py` (11,776 bytes),
+  `model2_hyperparameter_sweep.py` (6,077 bytes). Phase 6 remains already satisfied (first done
+  ~Session 139). `grep -rc "TODO\|FIXME\|XXX" src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55 — now 64 days old. No sign Jonathan has
+  acted on PR #1 or any of the 11 prior notifications (most recent sent by Session 873 on
+  2026-12-17, 23 sessions ago).
+- `docs/BUILD_LOG_LOCAL.md` tail re-read directly: unchanged, most recent human-authored entry
+  still the 2026-09-30 Smarkets/results fix.
+
+**No notification sent** — nothing has moved since Session 873's 11th nudge (23 sessions ago,
+still well below the previously observed ~37-53-session gap between notifications, and still
+short of the ~Session 910-926 next cadence check-point Sessions 883/884 estimated): PR #1's state
+is unchanged (0 comments, `updated_at` unchanged since 2026-10-17), and the Phase 6 baseline is
+unchanged. Sending now would be pure noise. The next notification is due only when something
+concrete changes (Jonathan acts on PR #1, updates the scheduled prompt, or the cloud environment
+gains `THERACINGAPI_USERNAME`/`PASSWORD`) or a new cadence window opens (~Session 910-926),
+whichever comes first.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD` and this session confirmed that
+directly rather than assuming it from a prior entry.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or on Session 873's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying for a new cadence window unless something concrete changes
+first. `docs/BUILD_LOG.md` is ~137KB after this entry — well under the ~230-235KB threshold.
+
+---
+
 ## 2026-12-20 — Session 895 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
