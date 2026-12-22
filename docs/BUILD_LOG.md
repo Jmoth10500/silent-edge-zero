@@ -17,6 +17,60 @@ below).
 
 ---
 
+## 2026-12-22 — Session 910 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, but notification sent this session (see
+below).** Nothing has changed since Session 909 (committed 2026-12-22 earlier, same day).
+Scheduled prompt again asked for Phase 6 (synthetic statistical baseline over the real racecard
+schema); re-confirmed already built and tested (~Session 139), unchanged.
+
+- `env | grep -i THERACINGAPI` → empty (exit 1, checked first). Did not attempt
+  `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `14116bd..98d568a` (Session 909's own commit).
+  `git log 14116bd..98d568a --oneline` showed only Session 909's own routine log commit;
+  `git diff --stat 14116bd..98d568a` touched only `docs/BUILD_LOG.md` — no human action. `HEAD` was
+  already at `98d568a` but local `main` branch ref was stale at `14116bd`; fixed with `git checkout
+  -B main origin/main`; `git rev-parse HEAD main origin/main` identical afterward (`98d568a`).
+- `src/models/` unchanged (byte-identical sizes to Session 909's report): `model0_market_baseline.py`
+  (5,446 bytes), `model1_logistic_baseline.py` (18,901 bytes — labeled synthetic/non-predictive
+  baseline against real field names/formats: `official_rating` int, `draw` int, `recent_form`
+  string like `"1582F3"`, per-runner probability summing to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes). `grep -rc "TODO\|FIXME\|XXX"
+  src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1` + `issues/1/comments`): still open, unmerged, `mergeable_state: unknown`,
+  0 comments, 0 review comments, `updated_at` unchanged since 2026-10-17T17:55 — now 66 days old,
+  24th straight session confirming zero movement since the last notification (Session 873, 37
+  sessions ago).
+- `docs/BUILD_LOG_LOCAL.md` tail re-read directly: unchanged, most recent human-authored entry
+  still the 2026-09-30 Smarkets/results fix.
+
+**Notification sent this session.** This is Session 910 — the first session inside the
+~Session 910-926 cadence check-point flagged as approaching since Session 890/908/909, and exactly
+37 sessions since the last notification (Session 873), the low edge of the previously observed
+~37-53-session gap between notifications. No new concrete fact has changed (PR #1 and the Phase 6
+baseline are both byte-for-byte identical to Session 909), but the window itself, combined with
+~770 consecutive sessions (139-909) of this routine doing nothing but re-confirming the exact same
+state, is itself the signal worth surfacing: this routine has no further useful work available to
+it in the cloud environment (Phase 6 complete; racecard/weather collection permanently Mac-only by
+design; nothing left but mechanical re-verification) until Jonathan acts on PR #1 one way or
+another. Sent a notification recommending Jonathan either merge/close PR #1, or reduce/pause this
+scheduled task's cadence, since nightly re-verification with zero state change is low value.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD`, confirmed directly this session.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or this session's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until something concrete changes or a new cadence window opens
+(next natural check-point ~Session 947-963, by the same ~37-53-session pattern). `docs/BUILD_LOG.md`
+is ~182KB after this entry — well under the ~230-235KB threshold.
+
+---
+
 ## 2026-12-22 — Session 909 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
