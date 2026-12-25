@@ -17,6 +17,56 @@ convention, see below).
 
 ---
 
+## 2026-12-25 — Session 938 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Nothing has changed since
+Session 937 (committed 2026-12-25, earlier). Scheduled prompt again asked for Phase 6 (synthetic
+statistical baseline over the real racecard schema); re-confirmed already built and tested
+(~Session 139), unchanged.
+
+- `env | grep -i THERACINGAPI` → empty, checked first per the scheduled prompt's correction. Did
+  not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `c96062b..0ea60df` (through Session 937's own
+  commit). `git log c96062b..0ea60df --oneline` showed only Sessions 933-937's own routine log
+  commits; `git diff --stat c96062b..0ea60df` touched only `docs/BUILD_LOG.md` (245 insertions) — no
+  human action. Local `main` branch ref had again reverted to stale `c96062b`; fixed with `git
+  checkout -B main origin/main`. `git rev-parse HEAD main origin/main` identical afterward
+  (`0ea60df`).
+- `src/models/` unchanged (byte-identical sizes): `model0_market_baseline.py` (5,446 bytes),
+  `model1_logistic_baseline.py` (18,901 bytes — labeled synthetic/non-predictive baseline against
+  real field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`, per-runner probability summing to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes). `grep -rc "TODO\|FIXME\|XXX"
+  src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55 — now 69 days old, 52nd straight session
+  confirming zero movement since the last notification (Session 873), and the 28th session after
+  Session 910's cadence-window notification.
+- `docs/BUILD_LOG_LOCAL.md` tail re-read directly: unchanged, most recent human-authored entry
+  still the 2026-09-30 Smarkets/results fix.
+
+**No notification sent** — Session 910 already sent the due cadence-window notification 28
+sessions ago, and nothing concrete has changed since (same PR state, same Phase 6 baseline, same
+missing credentials). Sending another would duplicate it with no new information. Hold until
+Jonathan acts (on PR #1 or on the notification itself) or the next cadence window opens
+(~Session 947-963).
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD`, confirmed directly this
+session.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or Session 910's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until something concrete changes or the next cadence window
+opens (~Session 947-963). `docs/BUILD_LOG.md` is ~168KB after this entry — well under the
+~230-235KB threshold.
+
+---
+
 ## 2026-12-25 — Session 937 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Nothing has changed since
