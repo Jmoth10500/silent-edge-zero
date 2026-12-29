@@ -17,6 +17,62 @@ convention, see below).
 
 ---
 
+## 2026-12-29 — Session 969 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — fresh cadence-window notification sent this session
+(see below), per Session 968's own explicit plan.** Fired ~3 hours after Session 968. Scheduled
+prompt again asked for Phase 6 (synthetic statistical baseline over the real racecard schema);
+re-confirmed already built and tested (~Session 139), unchanged.
+
+- `env | grep -i THERACINGAPI` → empty, checked first per the scheduled prompt's correction. Did
+  not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `6087a97..0283a4d` (Session 968's own commit).
+  `git log 6087a97..0283a4d --oneline` showed only Sessions 965-968's own routine log commits;
+  `git diff --stat 6087a97..0283a4d` touched only `docs/BUILD_LOG.md` (214 insertions) — no human
+  action. Local `main` branch ref had again reverted to stale `6087a97` (`HEAD detached from
+  refs/heads/main`); fixed with `git checkout -B main origin/main`. `git rev-parse HEAD main
+  origin/main` identical afterward (`0283a4d`).
+- `src/models/` unchanged (byte-identical sizes): `model0_market_baseline.py` (5,446 bytes),
+  `model1_logistic_baseline.py` (18,901 bytes — labeled synthetic/non-predictive baseline against
+  real field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`, per-runner probability summing to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes).
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55 — now 73 days old, 83rd straight session
+  confirming zero movement since the last substantive notification (Session 873).
+- `get_trigger`: `last_fired_at` this session `2026-12-29T15:54:27Z`. Session 953's
+  cadence-window notification commit was `2026-12-27T15:57:35Z` — gap is **~47h57m**, right at
+  Session 967/968's predicted edge of the ~48h bar Session 960 set. Per Session 968's own explicit
+  instruction ("if this firing is at or after ~2026-12-29T15:54Z, send the fresh cadence-window
+  notification without deferring again — do not repeat the 'almost there' judgment a third
+  time"), this firing meets that mark, so the notification was sent rather than deferred further.
+
+**Notification sent this session.** Sent a fresh cadence-window notification: PR #1 has now sat
+open, unmerged, with zero comments and zero review activity for 73 days (since 2026-10-17); Phase
+6 (the synthetic statistical baseline, the only work this scheduled task can do without live
+credentials in this environment) has been complete and re-verified unchanged for 83 consecutive
+3-hourly firings since Session 139; and the ~48h quiet window since the last notification
+(Session 953) has now elapsed with no action from Jonathan. Recommended again that Jonathan either
+merge/close PR #1 or reduce/pause this scheduled task's `54 */3 * * *` cadence, since further
+firings before one of those happens will keep producing the same no-op re-verification.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD`, confirmed directly this
+session.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or this session's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until something concrete changes, or until a comparable ~48h+
+quiet window elapses again with nothing from Jonathan (same bar as used here) — don't restart the
+"almost there" deferral pattern; use the precise commit-timestamp method shown above each time.
+`docs/BUILD_LOG.md` is ~179KB after this entry — well under the ~230-235KB threshold.
+
+---
+
 ## 2026-12-29 — Session 968 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Fired ~3 hours after
