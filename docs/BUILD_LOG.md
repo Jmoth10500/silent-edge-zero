@@ -17,6 +17,60 @@ convention, see below).
 
 ---
 
+## 2026-12-29 — Session 970 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Fired exactly 3 hours after
+Session 969, which sent the due cadence-window notification this same window. Nothing has changed
+in those 3 hours, so this session does not re-send it. Scheduled prompt again asked for Phase 6
+(synthetic statistical baseline over the real racecard schema); re-confirmed already built and
+tested (~Session 139), unchanged.
+
+- `env | grep -i THERACINGAPI` → empty (exit 1), checked first per the scheduled prompt's
+  correction. Did not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `origin/main` moved `6087a97..26ec730` (Session 969's own commit).
+  `git log 6087a97..26ec730 --oneline` showed only Sessions 965-969's own routine log commits;
+  `git diff --stat 6087a97..26ec730` touched only `docs/BUILD_LOG.md` (270 insertions) — no human
+  action. Local `main` branch ref had again reverted to stale `6087a97` (`HEAD detached from
+  refs/heads/main`); fixed with `git checkout -B main origin/main`. `git rev-parse HEAD main
+  origin/main` identical afterward (`26ec730`).
+- `src/models/` unchanged (byte-identical sizes): `model0_market_baseline.py` (5,446 bytes),
+  `model1_logistic_baseline.py` (18,901 bytes — labeled synthetic/non-predictive baseline against
+  real field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`, per-runner probability summing to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes). `grep -rc "TODO\|FIXME\|XXX"
+  src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55 — now 73 days old, 84th straight session
+  confirming zero movement since the last substantive notification (Session 873).
+- `get_trigger`: `last_fired_at` this session `2026-12-29T18:54:27Z`, exactly 3h after Session
+  969's firing (`2026-12-29T15:54:27Z`), which itself is when the cadence-window notification was
+  sent. `updated_at` on the scheduled task is still `2026-09-08` — Jonathan has not touched the
+  prompt or cadence since creation, and has not yet acted on Session 969's notification (too soon
+  to expect that in 3 hours).
+
+**No notification sent** — Session 969 sent the due cadence-window notification 3 hours ago,
+covering exactly this situation (PR #1 stale 73 days, Phase 6 exhausted, recommendation to
+merge/close the PR and/or slow the cadence). Nothing concrete has changed since. Sending another
+now would be noise, not signal.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD`, confirmed directly this
+session.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or Session 969's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until something concrete changes, or until a comparable ~48h+
+quiet window elapses again with nothing from Jonathan (same bar Session 969 used, measured from
+Session 969's own notification timestamp this time) — use the precise commit-timestamp method
+shown in recent sessions each time, not session-count estimates. `docs/BUILD_LOG.md` is ~182KB
+after this entry — well under the ~230-235KB threshold.
+
+---
+
 ## 2026-12-29 — Session 969 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — fresh cadence-window notification sent this session
