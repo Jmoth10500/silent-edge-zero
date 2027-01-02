@@ -17,6 +17,57 @@ convention, see below).
 
 ---
 
+## 2027-01-02 — Session 999 (autonomous overnight, cloud routine)
+
+**Re-verification only, no code change — holding, no notification.** Fired ~42h after Session
+985's cadence-window notification (2026-12-31T15:54:30Z), still short of the ~48h window
+Session 985/989 projected (~2027-01-02T15:54Z, ~6h out). Scheduled prompt again asked for Phase 6
+(synthetic statistical baseline over the real racecard schema); re-confirmed already built and
+tested (~Session 139), unchanged.
+
+- `env | grep -i THERACINGAPI` → empty (exit 1), checked first per the scheduled prompt's
+  correction. Did not attempt `collect_racecards.py`/`collect_weather.py`.
+- `git fetch origin main -v`: `[up to date]` at `a6ad69d` (Session 998's own commit).
+  `git rev-parse HEAD main origin/main` identical (`a6ad69d`) — no stale-ref fixup needed this
+  session.
+- `src/models/` unchanged (byte-identical sizes): `model0_market_baseline.py` (5,446 bytes),
+  `model1_logistic_baseline.py` (18,901 bytes — labeled synthetic/non-predictive baseline against
+  real field names/formats: `official_rating` int, `draw` int, `recent_form` string like
+  `"1582F3"`, per-runner probability summing to ~1.0 per race), `model2_gradient_boosting.py`
+  (11,776 bytes), `model2_hyperparameter_sweep.py` (6,077 bytes). `grep -rc "TODO\|FIXME\|XXX"
+  src/ scripts/ tests/ db/` → sum 0.
+- Full suite run fresh: `bash db/setup_local_postgres.sh` + `python3 db/init_db.py` (15 tables) +
+  `python3 -m pip install -r requirements.txt` + `python3 -m pytest tests/ -q` →
+  **576/576 passed**.
+- PR #1 (`gh api pulls/1`): still open, unmerged, `mergeable_state: unknown`, 0 comments, 0 review
+  comments, `updated_at` unchanged since 2026-10-17T17:55, 78 days old by precise day-count, 113th
+  straight session confirming zero movement since the last substantive notification (Session 873).
+- `get_trigger`: `last_fired_at` this session `2027-01-02T09:54:31Z` — gap since Session 985's
+  notification (`2026-12-31T15:54:30Z`) is **~42h00m**, still short of the ~48h window projected
+  (~2027-01-02T15:54Z, ~6h out). `updated_at` on the scheduled task is still `2026-09-08` —
+  Jonathan has not touched the prompt or cadence since creation.
+
+**No notification sent** — Session 985 sent the due cadence-window notification ~42 hours ago,
+covering exactly this situation (PR #1 stale 78+ days, Phase 6 exhausted for 100+ straight
+sessions, recommendation to merge/close the PR and/or slow the cadence). Nothing concrete has
+changed since, and the projected ~48h mark (~2027-01-02T15:54Z) is still ~6h out — due around the
+next firing or the one after. Sending another now would be noise, not signal.
+
+**Still blocked (unchanged, Mac-only):** Betfair Delayed App Key (Phase 4, untested live); Racing
+API results tier (not pursuing). Racecard/weather collection remains Mac-only — the cloud routine
+environment has no `THERACINGAPI_USERNAME`/`THERACINGAPI_PASSWORD`, confirmed directly this
+session.
+
+**Next session:** `git fetch origin main -v` first. If Jonathan has updated the scheduled prompt or
+acted on PR #1 (or Session 985's notification), act on that — it supersedes everything above.
+Otherwise hold without re-notifying until something concrete changes, or until the ~48h mark is
+reached (~2027-01-02T15:54Z, likely the next firing or the one after) — use the precise
+commit-timestamp method shown in recent sessions each time, not session-count estimates.
+`docs/BUILD_LOG.md` is ~225KB after this entry — approaching the ~230-235KB archive threshold; the
+next session or two should watch it and archive older Sessions once it clearly crosses ~230KB.
+
+---
+
 ## 2027-01-02 — Session 998 (autonomous overnight, cloud routine)
 
 **Re-verification only, no code change — holding, no notification.** Fired ~39h after Session
